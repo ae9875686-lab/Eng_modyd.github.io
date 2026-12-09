@@ -3,191 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دوايا - Dawaya | طوخ</title>
+<title>ENG : MODE - طوخ</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
-body{background:#0a0a0a;color:#fff;padding-bottom:95px}
+body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .header{text-align:center;padding:22px 15px 8px}
-.logo{font-size:32px;font-weight:900;color:#00d68f}
-.subtitle{color:#00d68f;margin-top:4px;font-size:14px}
-.status{font-size:12px;color:#25D366;text-align:center;margin:8px}
-.search{margin:18px 15px;background:#111;border:1.5px solid #00d68f;border-radius:30px;padding:13px 16px;display:flex;gap:8px}
+.logo{font-size:30px;font-weight:900;color:#d4af37}
+.subtitle{color:#d4af37;margin-top:4px;font-size:14px}
+.search{margin:18px 15px;background:#111;border:1.5px solid #d4af37;border-radius:30px;padding:13px 16px;display:flex;gap:8px}
 .search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:16px}
 .cats{display:flex;gap:10px;padding:0 15px;overflow-x:auto}
-.cat{min-width:90px;background:#161616;border:1.5px solid #00d68f;border-radius:16px;padding:12px 5px;text-align:center;cursor:pointer}
-.cat.active{background:#00d68f;color:#000}
+.cat{min-width:90px;background:#161616;border:1.5px solid #d4af37;border-radius:16px;padding:12px 5px;text-align:center;cursor:pointer}
+.cat.active{background:#d4af37;color:#000}
 .cat.active b{color:#000}
 .cat span{font-size:24px;display:block}
-.cat b{color:#7dffd4;font-size:12px}
-.section{padding:20px 15px 8px;color:#7dffd4;font-size:18px;font-weight:800}
+.cat b{color:#e8c96a;font-size:12px}
+.section{padding:20px 15px 8px;color:#e8c96a;font-size:18px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{background:#161616;border:1px solid #333;border-radius:16px;padding:12px;text-align:center}
+.card{background:#161616;border:1px solid #333;border-radius:16px;padding:12px;text-align:center;position:relative}
 .card .emoji{font-size:36px}
 .card h3{font-size:15px;margin:7px 0 3px}
 .card p{font-size:12px;color:#bbb;line-height:1.5;min-height:36px}
-.btn{display:block;background:#1a1a1a;border:1px solid #00d68f;color:#fff;padding:9px;border-radius:20px;text-decoration:none;font-size:13px;margin-top:5px;cursor:pointer;text-align:center}
-.btn-gold{background:#00d68f;color:#000;font-weight:800}
-.btn-red{background:#ff3b30;color:#fff;font-weight:800;border-color:#ff3b30}
-.add{margin:20px 15px;background:#00d68f;color:#000;text-align:center;padding:14px;border-radius:16px;font-weight:900;display:block;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #00d68f;display:flex;justify-content:space-around;padding:10px 0;z-index:10}
+.fav{position:absolute;top:8px;left:8px;font-size:20px;cursor:pointer;background:none;border:none}
+.count{font-size:11px;color:#d4af37;margin:5px 0}
+.btn{display:block;background:#1a1a1a;border:1px solid #d4af37;color:#fff;padding:9px;border-radius:20px;text-decoration:none;font-size:13px;margin-top:5px;cursor:pointer}
+.btn-gold{background:#d4af37;color:#000;font-weight:800}
+.add{margin:20px 15px;background:#d4af37;color:#000;text-align:center;padding:14px;border-radius:16px;font-weight:900;display:block;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #d4af37;display:flex;justify-content:space-around;padding:10px 0;z-index:10}
 .nav div{text-align:center;font-size:12px;color:#aaa;cursor:pointer;flex:1}
-.nav .active{color:#00d68f;font-weight:800}
+.nav .active{color:#d4af37;font-weight:800}
 .page{display:none;padding:0 15px}
 .page.active{display:block}
 .input{width:100%;background:#161616;border:1px solid #444;border-radius:12px;padding:13px;color:#fff;margin-bottom:10px;font-size:15px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:99}
 .modal.open{display:flex}
-.modal-box{background:#161616;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;border-top:2px solid #00d68f}
-.item{border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px;text-align:right}
-.item b{font-size:16px}
-.item small{color:#bbb;display:block;margin:4px 0;line-height:1.6}
-.item a{color:#25D366;text-decoration:none;font-weight:800}
+.modal-box{background:#161616;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;border-top:2px solid #d4af37}
+.shop{border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px;text-align:right}
+.shop b{font-size:16px}
+.shop small{color:#bbb;display:block;margin:4px 0}
+.shop a{color:#25D366;text-decoration:none;font-weight:800}
 .empty{text-align:center;padding:25px 10px;color:#bbb;line-height:1.8}
 .close{float:left;background:#333;color:#fff;border:none;padding:6px 12px;border-radius:20px;cursor:pointer}
+.status{font-size:12px;color:#25D366;text-align:center;margin:8px}
 </style>
 </head>
 <body>
-<div class="header"><div style="font-size:30px">💊</div><div class="logo">دوايا - DAWAYA</div><div class="subtitle">دور على دواك في طوخ - من غير لف</div><div class="status" id="status">🟢 متصل</div></div>
-
+<div class="header"><div style="font-size:26px">👑</div><div class="logo">ENG : MODE</div><div class="subtitle">كل خدمات طوخ في مكان واحد</div><div class="status" id="status">🟢 متصل</div></div>
 <div id="page-home" class="page active">
-  <div class="search"><span>🔍</span><input id="searchInput" placeholder="دور على دوا... باراسيتامول، أوجمنتين..." oninput="show()"></div>
+  <div class="search"><span>🔍</span><input id="searchInput" placeholder="بتدور على ايه؟ سباك، مطعم..." oninput="show()"></div>
   <div class="cats" id="cats"></div>
-  <div class="section" id="sectionTitle">كل الأدوية</div>
-  <div id="medGrid" class="grid"></div>
-  <div id="medEmpty" class="empty">لسه مفيش أدوية مسجلة 😔<br>كن أول صيدلية تسجل دواها هنا<br><br>دوس تحت وضيف أول دوا</div>
-  <div class="add" onclick="openAdd()">+ صيدلية؟ ضيف دوا عندك مجاناً</div>
-  <button class="btn btn-red" onclick="emergency()">🚨 طوارئ - محتاج دوا ضروري دلوقتي</button>
+  <div class="section" id="sectionTitle">كل الخدمات</div>
+  <div class="grid" id="grid"></div>
+  <div class="add" onclick="openAdd()">+ عايز تضيف شغلك؟ سجل هنا مجاناً</div>
 </div>
-
-<div id="page-pharm" class="page"><div class="section">🏪 الصيدليات في طوخ</div><div id="pharmList"></div><div class="add" onclick="openAddPharm()">+ سجل صيدليتك</div></div>
-
-<div id="page-req" class="page"><div class="section">🔔 طلبات الدوا الناقص</div><div id="reqList"></div><div class="add" onclick="openAddReq()">+ اطلب دوا مش لاقيه</div></div>
-
+<div id="page-cats" class="page"><div class="section">كل التصنيفات</div><div class="grid" id="catsGrid"></div></div>
+<div id="page-fav" class="page"><div class="section">❤️ المفضلة بتاعتك</div><div id="favGrid" class="grid"></div><div id="favEmpty" class="empty">لسه مفيش حاجة في المفضلة<br>دوس على ❤️ جنب أي خدمة وهتتحفظ هنا</div></div>
 <div id="page-account" class="page"><div class="section">👤 حسابي</div>
   <div style="background:#161616;border:1px solid #333;border-radius:16px;padding:16px;line-height:2">
-    <b>دوايا - طوخ</b><br><span style="color:#bbb">للاستفسار:</span><br>
+    <b>ENG : MODE - طوخ</b><br><span style="color:#bbb">للاستفسار وإضافة شغلك:</span><br>
     <a href="https://wa.me/201037152965" style="color:#25D366;font-weight:800;text-decoration:none">📞 01037152965 - واتساب</a><br>
-    <span style="color:#bbb">عدد الأدوية: <b style="color:#00d68f" id="totalMeds"></b></span><br>
-    <span style="color:#bbb">عدد الصيدليات: <b style="color:#00d68f" id="totalPharm"></b></span><br>
-    <span style="color:#bbb">عدد الطلبات: <b style="color:#00d68f" id="totalReq"></b></span>
+    <span style="color:#bbb">عدد الخدمات: <b style="color:#d4af37" id="totalCount"></b></span><br>
+    <span style="color:#bbb">عدد المسجلين: <b style="color:#d4af37" id="totalShops"></b></span>
   </div>
-  <div class="add" onclick="openAdd()">+ ضيف دوا</div>
+  <div class="add" onclick="openAdd()">+ سجل شغلك مجاناً</div>
+  <div class="btn" onclick="clearFav()" style="text-align:center">مسح المفضلة</div>
 </div>
-
 <div class="nav">
-  <div id="nav-home" class="active" onclick="go('home')">💊<br>الأدوية</div>
-  <div id="nav-pharm" onclick="go('pharm')">🏪<br>الصيدليات</div>
-  <div id="nav-req" onclick="go('req')">🔔<br>طلبات</div>
+  <div id="nav-home" class="active" onclick="go('home')">🏠<br>الرئيسية</div>
+  <div id="nav-cats" onclick="go('cats')">⊞<br>التصنيفات</div>
+  <div id="nav-fav" onclick="go('fav')">⭐<br>المفضلة (<span id="favCount">0</span>)</div>
   <div id="nav-account" onclick="go('account')">👤<br>حسابي</div>
 </div>
-
-<div class="modal" id="addModal"><div class="modal-box"><button class="close" onclick="closeAdd()">✕ اقفل</button><h3 style="margin-bottom:12px">ضيف دوا جديد</h3>
-<input class="input" id="f-name" placeholder="اسم الدوا - مثال: باراسيتامول">
-<input class="input" id="f-company" placeholder="الشركة - مثال: آمون">
-<input class="input" id="f-price" placeholder="السعر - مثال: 25" inputmode="numeric">
-<input class="input" id="f-pharm" placeholder="اسم الصيدلية">
-<input class="input" id="f-area" placeholder="المنطقة - مثال: طوخ - شارع المحطة">
-<input class="input" id="f-phone" placeholder="رقم الصيدلية" inputmode="numeric">
-<input class="input" id="f-expiry" type="date">
-<button class="btn btn-gold" id="saveBtn" onclick="saveMed()">✅ سجل الدوا</button>
-</div></div>
-
-<div class="modal" id="pharmModal"><div class="modal-box"><button class="close" onclick="document.getElementById('pharmModal').classList.remove('open')">✕ اقفل</button><h3 style="margin-bottom:12px">سجل صيدليتك</h3>
-<input class="input" id="p-name" placeholder="اسم الصيدلية">
-<input class="input" id="p-area" placeholder="المنطقة">
-<input class="input" id="p-phone" placeholder="رقم التليفون">
-<input class="input" id="p-addr" placeholder="العنوان بالتفصيل">
-<button class="btn btn-gold" onclick="savePharm()">✅ سجل الصيدلية</button>
-</div></div>
-
-<div class="modal" id="reqModal"><div class="modal-box"><button class="close" onclick="document.getElementById('reqModal').classList.remove('open')">✕ اقفل</button><h3 style="margin-bottom:12px">اطلب دوا مش لاقيه</h3>
-<input class="input" id="r-med" placeholder="اسم الدوا اللي بتدور عليه">
-<input class="input" id="r-name" placeholder="اسمك">
-<input class="input" id="r-phone" placeholder="رقمك">
-<input class="input" id="r-area" placeholder="منطقتك">
-<button class="btn btn-gold" onclick="saveReq()">🔔 ابعت الطلب لكل الصيدليات</button>
-</div></div>
-
-<script>
-const SUPABASE_URL = "https://bbdqwwjndvlgborssewf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mIj7uRMoZGXlHmz8OhBsHg_sBuOKJdj";
-let cats=[{id:"all",name:"الكل",icon:"💊"},{id:"مسكن",name:"مسكنات",icon:"💊"},{id:"مضاد",name:"مضادات",icon:"🦠"},{id:"قلب",name:"قلب وضغط",icon:"❤️"},{id:"سكر",name:"سكر",icon:"🩸"},{id:"أطفال",name:"أطفال",icon:"👶"}];
-let currentCat="all";
-let meds=JSON.parse(localStorage.getItem('dawaya_meds')||'[]');
-let pharms=JSON.parse(localStorage.getItem('dawaya_pharms')||'[]');
-let reqs=JSON.parse(localStorage.getItem('dawaya_reqs')||'[]');
-async function loadAll(){
-  try{
-    let r1=await fetch(SUPABASE_URL+"/rest/v1/medicines?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-    let j1=await r1.json(); if(Array.isArray(j1)&&j1.length>0){meds=j1; localStorage.setItem('dawaya_meds',JSON.stringify(meds));}
-    let r2=await fetch(SUPABASE_URL+"/rest/v1/pharmacies?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-    let j2=await r2.json(); if(Array.isArray(j2)&&j2.length>0){pharms=j2; localStorage.setItem('dawaya_pharms',JSON.stringify(pharms));}
-    let r3=await fetch(SUPABASE_URL+"/rest/v1/requests?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-    let j3=await r3.json(); if(Array.isArray(j3)&&j3.length>0){reqs=j3; localStorage.setItem('dawaya_reqs',JSON.stringify(reqs));}
-    document.getElementById('status').innerText="🟢 متصل - "+meds.length+" دوا";
-  }catch(e){ document.getElementById('status').innerText="🟢 متصل - "+meds.length+" دوا (محفوظ)"; }
-  show();
-}
-function renderCats(){ document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${currentCat===c.id?'active':''}" onclick="setCat('${c.id}')"><span>${c.icon}</span><b>${c.name}</b></div>`).join(''); }
-function show(){
-  let v=document.getElementById('searchInput').value.trim();
-  let list=meds; if(v) list=meds.filter(m=>(m.name||'').includes(v)||(m.company||'').includes(v)||(m.pharmacy_name||'').includes(v));
-  document.getElementById('sectionTitle').innerText="كل الأدوية ("+list.length+")";
-  document.getElementById('medGrid').innerHTML=list.map(m=>`<div class="card"><div class="emoji">💊</div><h3>${m.name}</h3><p>${m.company||''} - ${m.pharmacy_name||'صيدلية'}<br>📍 ${m.area||'طوخ'}<br><b style="color:#00d68f">${m.price||''} جنيه</b></p><a class="btn" href="tel:${m.phone}">📞 ${m.phone||'اتصل'}</a><a class="btn btn-gold" href="https://wa.me/2${(m.phone||'').replace(/^0/,'')}?text=عايز دوا ${m.name}">💬 واتساب الصيدلية</a></div>`).join('');
-  document.getElementById('medEmpty').style.display=list.length?'none':'block';
-  document.getElementById('pharmList').innerHTML=pharms.map(p=>`<div class="item"><b>🏪 ${p.name}</b><small>📍 ${p.area||''} - ${p.address||''}</small><a href="tel:${p.phone}">📞 ${p.phone}</a></div>`).join('')||'<div class="empty">لسه مفيش صيدليات مسجلة</div>';
-  document.getElementById('reqList').innerHTML=reqs.map(r=>`<div class="item"><b>🔔 ${r.medicine_name}</b><small>👤 ${r.user_name||''} - 📍 ${r.area||''} - ${r.is_urgent?'🚨 مستعجل':''}</small><a href="tel:${r.phone}">📞 ${r.phone}</a></div>`).join('')||'<div class="empty">مفيش طلبات لسه</div>';
-  document.getElementById('totalMeds').innerText=meds.length;
-  document.getElementById('totalPharm').innerText=pharms.length;
-  document.getElementById('totalReq').innerText=reqs.length;
-}
-function setCat(id){currentCat=id;renderCats();show();}
-function go(p){ document.querySelectorAll('.page').forEach(e=>e.classList.remove('active')); document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('active')); document.getElementById('page-'+p).classList.add('active'); document.getElementById('nav-'+p).classList.add('active'); window.scrollTo(0,0); }
-function openAdd(){document.getElementById('addModal').classList.add('open');}
-function closeAdd(){document.getElementById('addModal').classList.remove('open');}
-function openAddPharm(){document.getElementById('pharmModal').classList.add('open');}
-function openAddReq(){document.getElementById('reqModal').classList.add('open');}
-function emergency(){ window.open('https://wa.me/201037152965?text='+encodeURIComponent('🚨 طوارئ - محتاج دوا ضروري في طوخ'),' _blank'); }
-async function saveMed(){
-  let name=document.getElementById('f-name').value.trim();
-  let company=document.getElementById('f-company').value.trim();
-  let price=document.getElementById('f-price').value.trim();
-  let pharmacy_name=document.getElementById('f-pharm').value.trim();
-  let area=document.getElementById('f-area').value.trim();
-  let phone=document.getElementById('f-phone').value.trim();
-  let expiry=document.getElementById('f-expiry').value;
-  if(!name||!phone){alert('اكتب اسم الدوا ورقم الصيدلية');return;}
-  document.getElementById('saveBtn').innerText="جاري الحفظ...";
-  let obj={name,company,price:price?Number(price):null,pharmacy_name,area,phone,expiry:expiry||null};
-  try{ await fetch(SUPABASE_URL+"/rest/v1/medicines",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify(obj)}); }catch(e){}
-  meds.unshift(obj); localStorage.setItem('dawaya_meds',JSON.stringify(meds));
-  document.getElementById('saveBtn').innerText="✅ سجل الدوا";
-  closeAdd(); show(); alert('تم ✅ '+name+' اتسجل');
-}
-async function savePharm(){
-  let name=document.getElementById('p-name').value.trim();
-  let area=document.getElementById('p-area').value.trim();
-  let phone=document.getElementById('p-phone').value.trim();
-  let address=document.getElementById('p-addr').value.trim();
-  if(!name||!phone){alert('اكتب اسم الصيدلية ورقمها');return;}
-  let obj={name,area,phone,address};
-  try{ await fetch(SUPABASE_URL+"/rest/v1/pharmacies",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(obj)}); }catch(e){}
-  pharms.unshift(obj); localStorage.setItem('dawaya_pharms',JSON.stringify(pharms));
-  document.getElementById('pharmModal').classList.remove('open'); show(); alert('تم ✅ صيدلية '+name+' اتسجلت');
-}
-async function saveReq(){
-  let medicine_name=document.getElementById('r-med').value.trim();
-  let user_name=document.getElementById('r-name').value.trim();
-  let phone=document.getElementById('r-phone').value.trim();
-  let area=document.getElementById('r-area').value.trim();
-  if(!medicine_name||!phone){alert('اكتب اسم الدوا ورقمك');return;}
-  let obj={medicine_name,user_name,phone,area,is_urgent:false};
-  try{ await fetch(SUPABASE_URL+"/rest/v1/requests",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(obj)}); }catch(e){}
-  reqs.unshift(obj); localStorage.setItem('dawaya_reqs',JSON.stringify(reqs));
-  document.getElementById('reqModal').classList.remove('open'); show(); alert('تم ✅ طلبك اتبعت لكل الصيدليات');
-  window.open('https://wa.me/201037152965?text='+encodeURIComponent('طلب دوا: '+medicine_name+' - '+user_name+' - '+phone),'_blank');
-}
-renderCats(); loadAll();
-</script>
-</body>
-</html>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">✕ اقفل</button><h3 id="modalTitle" style="margin-bottom:12px"></h3><div id="modalBody"></div></div></div>
+<div class="modal" id="addModal"><div class="modal-box"><button class="close" onclick="closeAdd()">✕ اقفل</button><h3 style="margin-bottom:12px">سجل شغلك مجاناً</h3>
+<input class="input" id="f-name" placeholder="اسم المحل / اسمك">
+<select class="input" id="f-service"></select>
+<input class="input" id="f-phone" placeholder="رقم الموبايل - مثال: 01012345678" inputmode="numeric">
+<input
