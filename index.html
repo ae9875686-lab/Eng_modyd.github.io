@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دوايا - Dwaya | كل حاجة</title>
+<title>دوايا - Dwaya | بدّل دواك</title>
 <style>
 :root{--bg:#eef6ff;--card:#fff;--text:#111;--mut:#666}
 body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--mut:#94a3b8}
@@ -28,7 +28,6 @@ button.green{background:#22c55e}button.gray{background:#e5e7eb;color:#111}button
 .live{width:10px;height:10px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.2s infinite}
 @keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
 .map{display:flex;flex-wrap:wrap;gap:6px}
-.map button{padding:8px 10px;font-size:13px}
 .medimg{width:70px;height:70px;object-fit:cover;border-radius:12px}
 .stars{font-size:20px;cursor:pointer}
 .chatbox{background:var(--bg);border-radius:10px;padding:8px;max-height:120px;overflow:auto;margin:8px 0}
@@ -43,14 +42,12 @@ button.green{background:#22c55e}button.gray{background:#e5e7eb;color:#111}button
 <p><span class="live"></span> <span id="status">جارٍ الاتصال...</span> | <span id="userLabel">👤 ضيف</span></p>
 <div style="margin-top:8px"><button onclick="loginBox()" style="background:#fff;color:#111">👤 حسابي</button> <button onclick="showQR()" style="background:#fff;color:#111">📱 QR</button> <button onclick="shareSite()" style="background:#fff;color:#111">🔗 مشاركة</button></div>
 </header>
-
 <div class="stats">
 <div class="stat"><b id="totalCount">0</b><span>💊 إجمالي</span></div>
 <div class="stat"><b id="availCount">0</b><span>✅ متاح</span></div>
 <div class="stat"><b id="needCount">0</b><span>🙏 مطلوب</span></div>
 <div class="stat"><b id="likeCount">0</b><span>❤️ تفاعل</span></div>
 </div>
-
 <div class="box">
 <div class="card">
 <div style="display:flex;gap:8px"><input id="searchInput" placeholder="🔍 دور على دوا..." oninput="doSearch()" style="flex:1"><button onclick="startVoice()" style="width:55px">🎤</button></div>
@@ -70,18 +67,12 @@ button.green{background:#22c55e}button.gray{background:#e5e7eb;color:#111}button
 <p id="notifyLabel" style="font-size:13px;color:var(--mut)"></p>
 <button onclick="openModal()" style="width:100%;margin-top:8px" class="green">+ أضف دواء + صورة</button>
 </div>
-
 <div class="card"><h3 style="margin:0">🗺️ خريطة مصر - دوس على محافظتك</h3><div class="map" id="mapBtns"></div></div>
-
 <div class="card"><h3 style="margin:0">📈 أكثر الأدوية طلباً دلوقتي</h3><div id="topList" style="margin-top:8px"></div></div>
-
 <div class="card"><h3 style="margin:0">🏪 صيدليات شريكة</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="chip" onclick="quickSearch('صيدلية')">🏪 كل الصيدليات</button><button class="chip" onclick="openPharm()">+ أضف صيدليتك</button></div><div id="pharmList" style="margin-top:8px;color:var(--mut);font-size:14px">صيدلية النور - القاهرة - مدينة نصر ⭐ 4.8<br>صيدلية الشفاء - الجيزة - فيصل ⭐ 4.9<br>صيدلية الدواء - الإسكندرية ⭐ 4.7</div></div>
-
 <div id="list"></div>
-
 <div class="card" style="text-align:center"><h3>📱 QR الموقع</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://ae9875686-lab.github.io/Eng_modyd.github.io/" style="border-radius:12px"></div>
 </div>
-
 <div id="addModal" class="modal"><div class="card">
 <h3>أضف دواء جديد 🔥</h3>
 <input id="name" placeholder="اسم الدواء *">
@@ -94,15 +85,20 @@ button.green{background:#22c55e}button.gray{background:#e5e7eb;color:#111}button
 <textarea id="notes" placeholder="ملاحظات - الجرعة / الكمية"></textarea>
 <div class="row"><button onclick="saveMed()" class="green">نشر ✅</button><button onclick="closeModal()" class="gray">إلغاء</button></div>
 </div></div>
-
 <div id="qrModal" class="modal"><div class="card" style="text-align:center"><h3>📱 QR Code</h3><img id="qrImg" src="" style="width:200px;border-radius:12px"><p id="qrText"></p><button onclick="closeQR()" class="gray" style="width:100%">إغلاق</button></div></div>
-
-<div id="loginModal" class="modal"><div class="card"><h3>👤 حسابي</h3><input id="userName" placeholder="اسمك"><input id="userPhone" placeholder="رقمك"><button onclick="saveUser()" class="green" style="width:100%">حفظ حسابي ✅</button><p style="font-size:13px;color:var(--mut)">حسابك هيتحفظ على جهازك، وهتشوف أدويتك اللي ضفتها</p><button onclick="closeLogin()" class="gray" style="width:100%;margin-top:8px">إغلاق</button></div></div>
-
+<div id="loginModal" class="modal"><div class="card"><h3>👤 حسابي</h3><input id="userName" placeholder="اسمك"><input id="userPhone" placeholder="رقمك"><button onclick="saveUser()" class="green" style="width:100%">حفظ حسابي ✅</button><button onclick="closeLogin()" class="gray" style="width:100%;margin-top:8px">إغلاق</button></div></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = { apiKey: "PUT_YOUR_API_KEY_HERE", authDomain: "PUT_YOUR_PROJECT.firebaseapp.com", projectId: "PUT_YOUR_PROJECT_ID", storageBucket: "PUT_YOUR_PROJECT.appspot.com", messagingSenderId: "PUT_YOUR_SENDER_ID", appId: "PUT_YOUR_APP_ID" };
+const firebaseConfig = {
+  apiKey: "AIzaSyCtdo3M0MCXJg0VnlZb4sWF8NQF28mMvdY",
+  authDomain: "dwaya-a11d3.firebaseapp.com",
+  projectId: "dwaya-a11d3",
+  storageBucket: "dwaya-a11d3.firebasestorage.app",
+  messagingSenderId: "514948357586",
+  appId: "1:514948357586:web:5e5e42137ba8846dc93c0b",
+  measurementId: "G-SV2PFDFKVC"
+};
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const colRef = collection(db, "meds");
@@ -132,8 +128,7 @@ window.saveMed = async ()=>{
   if(!name||!phone) return alert('اكتب اسم الدواء ورقم الواتساب');
   let expiry=document.getElementById('expiry').value;
   if(expiry){ let diff=(new Date(expiry)-new Date())/(1000*60*60*24); if(diff<0) return alert('⚠️ الدوا منتهي الصلاحية!'); if(diff<30) alert('⏰ خلي بالك، الدوا هيخلص بعد '+Math.round(diff)+' يوم'); }
-  let photoUrl='';
-  let file=document.getElementById('photo').files[0];
+  let photoUrl=''; let file=document.getElementById('photo').files[0];
   if(file){ photoUrl = await new Promise(res=>{ let r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(file); }); }
   await addDoc(colRef, {name, phone, gov:document.getElementById('gov').value, type:document.getElementById('type').value, area:document.getElementById('area').value, notes:document.getElementById('notes').value, expiry, photo:photoUrl, likes:0, rating:0, owner: user?user.name:'ضيف', createdAt: Date.now(), chats: []});
   window.closeModal(); alert('تم النشر ✅');
@@ -141,7 +136,6 @@ window.saveMed = async ()=>{
 window.doSearch = ()=>{
   let q=document.getElementById('searchInput').value.trim(); let g=document.getElementById('govFilter').value; let t=document.getElementById('typeFilter').value;
   let f=meds.filter(m=>(!q||m.name.includes(q))&&(!g||m.gov===g)&&(!t||m.type===t)); render(f);
-  // الأكثر طلباً
   let counts={}; meds.filter(m=>m.type==='مطلوب').forEach(m=>counts[m.name]=(counts[m.name]||0)+1);
   let top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3);
   document.getElementById('topList').innerHTML = top.length? top.map(([n,c])=>`<div>🔥 ${n} - مطلوب ${c} مرات <button class="chip" onclick="quickSearch('${n}')">شوفه</button></div>`).join('') : 'لسه مفيش طلبات';
@@ -166,7 +160,7 @@ function render(arr){
     let exp=''; if(m.expiry){ let d=Math.round((new Date(m.expiry)-new Date())/(1000*60*60*24)); exp = d<0 ? '<div style="color:red">⛔ منتهي</div>' : d<30 ? `<div style="color:orange">⏰ هيخلص بعد ${d} يوم</div>` : `<div>⏰ ينتهي: ${m.expiry}</div>`; }
     let chats=(m.chats||[]).map(c=>`<div><b>${c.from}:</b> ${c.text}</div>`).join('');
     return `<div class="card"><div style="display:flex;gap:12px">${m.photo?`<img src="${m.photo}" class="medimg">`:`<div style="font-size:36px">💊</div>`}<div style="flex:1"><b style="font-size:18px">${m.name}</b><div style="margin:6px 0"><span class="tag">📍 ${m.gov} - ${m.area||''}</span> <span class="tag">${m.type}</span> <span class="tag">❤️ ${m.likes||0}</span> <span class="tag">⭐ ${m.rating||0}/5</span></div><div style="color:var(--mut);font-size:14px">${m.notes||''}</div>${exp}<div style="font-size:12px;color:var(--mut)">👤 ${m.owner||'ضيف'} | 📞 ${m.phone}</div>
-    <div style="margin-top:6px"><span class="stars" onclick="rateMed('${m.id}',1)">⭐</span><span class="stars" onclick="rateMed('${m.id}',2)">⭐</span><span class="stars" onclick="rateMed('${m.id}',3)">⭐</span><span class="stars" onclick="rateMed('${m.id}',4)">⭐</span><span class="stars" onclick="rateMed('${m.id}',5)">⭐</span> <span style="font-size:12px">قيّم صاحب الدوا</span></div>
+    <div style="margin-top:6px"><span class="stars" onclick="rateMed('${m.id}',1)">⭐</span><span class="stars" onclick="rateMed('${m.id}',2)">⭐</span><span class="stars" onclick="rateMed('${m.id}',3)">⭐</span><span class="stars" onclick="rateMed('${m.id}',4)">⭐</span><span class="stars" onclick="rateMed('${m.id}',5)">⭐</span></div>
     <div class="chatbox"><b>💬 شات:</b><br>${chats||'لسه مفيش رسايل'}<div style="display:flex;gap:6px;margin-top:6px"><input id="chat-${m.id}" placeholder="اكتب رسالة..."><button onclick="sendChat('${m.id}','chat-${m.id}')">إرسال</button></div></div>
     </div><div style="display:flex;flex-direction:column;gap:6px"><a href="https://wa.me/2${m.phone}" target="_blank"><button class="green">💬 واتساب</button></a><button onclick="likeMed('${m.id}')">❤️ لايك</button><button onclick="copyPhone('${m.phone}')">📋 نسخ</button><button class="red" onclick="deleteMed('${m.id}')">حذف</button></div></div></div>`;
   }).join('');
@@ -184,4 +178,4 @@ onSnapshot(query(colRef, orderBy("createdAt","desc")), (snap)=>{
 }, ()=>{ document.getElementById('status').textContent='❌ حط Firebase Config الصح'; });
 </script>
 </body>
-  </html>
+</html>
