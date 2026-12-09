@@ -3,232 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دوايا - ENG_MODY</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<title>دوايا - Dwaya</title>
 <style>
-*{box-sizing:border-box}
-body{background:#eaf6ff;font-family:Arial;text-align:center;margin:0}
-body.dark{background:#111;color:#fff}
-body.dark .app{background:#222}
-body.dark .card{background:#333;color:#fff}
-.app{max-width:460px;margin:auto;background:#fff;padding:0 16px 20px;min-height:100vh}
-.brand{background:linear-gradient(135deg,#0090d9,#005f8f);color:#fff;padding:22px 10px 16px;border-radius:0 0 26px 26px}
-.brand .eng{font-size:44px;font-weight:900;background:#fff;color:#0090d9;padding:6px 18px;border-radius:14px;display:inline-block;margin:8px 0}
-.livebar{background:#0a7a42;color:#fff;padding:10px;border-radius:12px;margin:12px 0}
-.search-bar{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #0090d9;border-radius:30px;padding:6px 8px;margin:14px 0;box-shadow:0 4px 14px #0090d933}
-.search-bar input{border:none;outline:none;flex:1;padding:10px;font-size:16px;background:transparent}
-.search-bar button{border-radius:50%;width:44px;height:44px;padding:0;font-size:20px;flex-shrink:0}
-.voice-btn{background:#e11d48 !important}
-.voice-btn.listening{background:#22c55e !important;animation:blink 0.6s infinite}
-@keyframes blink{50%{transform:scale(1.15)}}
-.suggest{background:#f0f9ff;padding:10px;border-radius:10px;margin:4px 0;cursor:pointer;text-align:right;border:1px solid #d6efff}
-.highlight{background:yellow;padding:0 3px;border-radius:4px}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #cceeff;border-radius:12px;font-size:14px}
-button{padding:11px 12px;border:none;border-radius:12px;color:#fff;font-weight:bold;cursor:pointer;margin:3px;font-size:13px}
-.green{background:#0090d9}.blue{background:#005f8f}.orange{background:#ff8c00}.black{background:#222}.purple{background:#7a3fd1}.pink{background:#e91e63}.red{background:#e11d48}.teal{background:#009688}.gray{background:#eee;color:#333}
-.card{background:#fff;padding:12px;border-radius:16px;margin:12px 0;text-align:right;border:1px solid #e0e0e0}
-.card img.main{width:100%;height:180px;object-fit:cover;border-radius:12px}
-.qr{width:90px;height:90px;background:#fff;padding:4px;border:1px solid #ddd;border-radius:10px}
-#map{height:200px;border-radius:14px;margin:10px 0}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}
-.modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:18px;border-radius:20px 20px 0 0;text-align:right}
-.close{float:left;background:#eee;color:#333}
-.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #0090d9}
-.leader-row{display:flex;align-items:center;gap:8px;background:#fff;padding:8px;border-radius:12px;margin:6px 0;text-align:right}
-.feed-item{display:flex;gap:8px;align-items:center;background:#fff;padding:8px;border-radius:10px;margin:6px 0}
-.stars{color:#ffb400}
-#preview{width:100%;border-radius:12px;display:none}
+* {
+box-sizing: border-box;
+font-family: system-ui;
+}
+body {
+margin: 0;
+background: #f0f7ff;
+color: #111;
+}
+header {
+background: #0ea5e9;
+color: #fff;
+padding: 20px;
+text-align: center;
+}
+header h1 {
+margin: 0;
+font-size: 28px;
+}
+header p {
+margin: 5px 0 0;
+opacity: 0.9;
+}
+.box {
+max-width: 900px;
+margin: 15px auto;
+padding: 0 12px;
+}
+.card {
+background: #fff;
+border-radius: 14px;
+padding: 14px;
+box-shadow: 0 4px 14px rgba(0,0,0,.07);
+margin-bottom: 12px;
+}
+input,
+select,
+textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #ddd;
+border-radius: 10px;
+margin: 6px 0;
+font-size: 16px;
+}
+button {
+border: 0;
+border-radius: 10px;
+padding: 12px 16px;
+font-size: 16px;
+cursor: pointer;
+background: #0ea5e9;
+color: #fff;
+font-weight: 700;
+}
+button.green {
+background: #22c55e;
+}
+button.gray {
+background: #e5e7eb;
+color: #111;
+}
+.row {
+display: flex;
+gap: 8px;
+}
+.row > * {
+flex: 1;
+}
+.tag {
+background: #e0f2fe;
+color: #0369a1;
+padding: 3px 8px;
+border-radius: 20px;
+font-size: 12px;
+}
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,.5);
+padding: 15px;
+overflow: auto;
+}
+.modal .card {
+max-width: 500px;
+margin: 30px auto;
+}
+.footer {
+text-align: center;
+color: #666;
+font-size: 13px;
+padding: 10px;
+}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="brand"><div>💊 دوايا - منصة الخير لمصر كلها</div><div class="eng">ENG_MODY</div><p>دوا زيادة عندك، ممكن ينقذ حد محتاجه</p><p style="font-size:12px">مشروع حقيقي - كل بياناته من المستخدمين نفسهم</p></div>
-<div style="display:flex;justify-content:space-between;margin-top:10px">
-<button class="black" onclick="toggleDark();playClick()">🌙 وضع ليلي</button>
-<button class="teal" onclick="toggleLang()">🌐 عربي / EN</button>
-<button class="purple" onclick="speakText('أهلا بيك في دوايا من إنج مودي')">🗣️ ترحيب صوتي</button>
+<header>
+<h1>💊 دوايا - Dwaya</h1>
+<p>بدّل دواك مع جارك - 27 محافظة في كل مصر</p>
+<p>ساعد غيرك، ووفر دواك اللي مش محتاجه</p>
+</header>
+<div class="box">
+<div class="card">
+<h3 style="margin:0">🔍 دور على دواك</h3>
+<input id="searchInput" placeholder="🔍 دور على اسم الدواء... مثال: بنادول" oninput="doSearch()">
+<div class="row">
+<select id="govFilter" onchange="doSearch()">
+<option value="">📍 كل المحافظات - 27 محافظة</option>
+<option>القاهرة</option>
+<option>الجيزة</option>
+<option>القليوبية</option>
+<option>الإسكندرية</option>
+<option>البحيرة</option>
+<option>مطروح</option>
+<option>بورسعيد</option>
+<option>الإسماعيلية</option>
+<option>السويس</option>
+<option>الفيوم</option>
+<option>بني سويف</option>
+<option>المنيا</option>
+<option>أسيوط</option>
+<option>سوهاج</option>
+<option>قنا</option>
+<option>الأقصر</option>
+<option>أسوان</option>
+<option>البحر الأحمر</option>
+<option>الدقهلية</option>
+<option>دمياط</option>
+<option>الشرقية</option>
+<option>الغربية</option>
+<option>المنوفية</option>
+<option>كفر الشيخ</option>
+<option>الوادي الجديد</option>
+<option>شمال سيناء</option>
+<option>جنوب سيناء</option>
+</select>
+<select id="typeFilter" onchange="doSearch()">
+<option value="">💊 كل الأنواع</option>
+<option>متاح</option>
+<option>مطلوب</option>
+</select>
 </div>
-<div class="livebar">📦 أدوية حقيقية اتضافت هنا: <b id="count">0</b> | 💰 تبرعات حقيقية: <b id="donateTotal">0</b> جنيه | 👁️ مشاهداتك: <b id="views">0</b></div>
-<div>
-<div class="search-bar">
-<button class="green" onclick="doSearch();playClick()">🔍</button>
-<input id="search" placeholder="دور على اسم الدوا اللي اتضاف هنا..." oninput="doSearch()" onfocus="showSuggest()">
-<button class="voice-btn" id="voiceBtn" onclick="voiceSearch()">🎤</button>
+<button onclick="openModal()" style="width:100%;margin-top:8px" class="green">+ أضف دواء</button>
 </div>
-<div style="display:flex;gap:6px">
-<sele
-<select id="gov"><option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الإسكندرية</option><option>البحيرة</option><option>مطروح</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الدقهلية</option><option>دمياط</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>كفر الشيخ</option><option>الوادي الجديد</option><option>شمال سيناء</option><option>جنوب سيناء</option></select>
-<select id="govFilter" onchange="doSearch()"><option value="">📍 كل المحافظات - 27 محافظة</option><option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الإسكندرية</option><option>البحيرة</option><option>مطروح</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الدقهلية</option><option>دمياط</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>كفر الشيخ</option><option>الوادي الجديد</option><option>شمال سيناء</option><option>جنوب سيناء</option></select>  
-<select id="sortFilter" onchange="doSearch()"><option value="new">⭐ الأحدث</option><option value="likes">❤️ الأكثر لايك</option></select>
-</div>
-<div id="suggest"></div>
-<div id="searchResult" style="font-size:13px;color:#0090d9;margin:6px 0"></div>
-<div id="voiceStatus" style="font-size:13px;color:#e11d48;font-weight:bold"></div>
-</div>
-<div style="background:#fff3cd;padding:12px;border-radius:12px;text-align:right">
-<b>👤 اسمك الحقيقي:</b>
-<input id="myName" placeholder="اكتب اسمك الحقيقي" oninput="saveName()">
-<div>🏆 نقطك الحقيقية: <b id="myPoints">0</b> | <b id="myRank">لسه مبدأتش</b></div>
-<label><input type="checkbox" id="soundOn" checked> 🔊 الصوت شغال</label>
-</div>
-<h3>🏆 لوحة أبطال الخير - حقيقية 100%</h3>
-<div id="leaderboard"></div>
-<h3>🔴 تفاعلات حقيقية</h3>
-<div id="feed" style="background:#f0f9ff;padding:10px;border-radius:12px;text-align:right"></div>
-<button class="red" onclick="openModal('emergencyModal');playEmergency()">🚨 محتاج دوا طوارئ</button>
-<button class="black" onclick="openModal('scanModal')">📷 امسح QR</button>
-<h3>🗺️ خريطة الأدوية</h3><div id="map"></div>
-<div>
-<button class="green" onclick="openModal('addModal')">➕ عندي دوا - أضيفه</button>
-<button class="blue" onclick="openModal('needModal')">🔔 محتاج دوا</button>
-<button class="orange" onclick="openModal('volModal')">🛵 متطوع توصيل</button>
-<button class="pink" onclick="openModal('donateModal')">💰 اتبرع بفلوس</button>
-</div>
-<h3>💊 الأدوية اللي اتضافت هنا بجد</h3>
 <div id="list"></div>
-<div style="background:#0090d9;color:#fff;padding:14px;border-radius:14px"><b style="font-size:20px">ENG_MODY</b><br>دوايا - كل حاجة فيه حقيقية، من الناس للناس ❤️</div>
+<div class="card footer">
+<p>دوايا - مشروع خيري لتبادل الأدوية في مصر</p>
+<p>27 محافظة - القاهرة لحد أسوان ومن سينا لمطروح</p>
 </div>
-<div id="addModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('addModal')">X</button><h3>➕ أضيف دوا حقيقي - ENG_MODY</h3><input id="name" placeholder="اسم الدوا بالظبط"><button class="purple" onclick="aiRead()">🤖 اقرا العلبة بالذكاء</button><p id="aiResult"></p><input id="area" placeholder="منطقتك الحقيقية"><select id="gov"><option>القليوبية</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>الشرقية</option></select><label>📸 صور العلبة الحقيقية:</label><input type="file" accept="image/*" capture="camera" onchange="previewImg(event)"><img id="preview"><label>تاريخ الانتاج:</label><input type="date" id="prod"><label>تاريخ الانتهاء:</label><input type="date" id="expiry"><input id="phone" placeholder="رقم الواتساب"><textarea id="note" placeholder="ملحوظة - مقفولة؟ كام قرص؟"></textarea><button class="green" style="width:100%" onclick="addMed()">✅ نشر + 10 نقط حقيقية</button><p style="color:red;font-size:12px">⚠️ لازم الدوا مقفول ومتبرشم، والتسليم في الصيدلية.</p></div></div>
-<div id="needModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('needModal')">X</button><h3>🔔 محتاج دوا</h3><input id="needName" placeholder="اسم الدوا"><input placeholder="رقم الواتساب"><button class="green" style="width:100%" onclick="needWithSound();closeModal('needModal')">سجل طلبي + رنة</button></div></div>
-<div id="emergencyModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('emergencyModal')">X</button><h3>🚨 طوارئ</h3><input id="emName" placeholder="اسم دوا الطوارئ"><input placeholder="رقمك"><button class="red" style="width:100%" onclick="addFeed('طلب طوارئ حقيقي 🚨');playEmergency();closeModal('emergencyModal')">ابعت تنبيه حقيقي</button></div></div>
-<div id="volModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('volModal')">X</button><h3>🛵 متطوع</h3><input id="volName" placeholder="اسمك الحقيقي"><input id="volArea" placeholder="هتوصل فين؟"><button class="orange" style="width:100%" onclick="beVolunteer()">سجلني + 15 نقطة</button></div></div>
-<div id="donateModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('donateModal')">X</button><h3>💰 اتبرع</h3><input id="donateAmt" placeholder="هتتبرع بكام؟"><button class="pink" style="width:100%" onclick="donateMoney()">اتبرع + 5 نقط</button></div></div>
-<div id="scanModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('scanModal')">X</button><h3>📷 امسح QR</h3><div id="reader"></div><div id="scanResult"></div><button class="black" style="width:100%" onclick="startScan();playBeep()">شغل الكاميرا</button></div></div>
-<div id="rateModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('rateModal')">X</button><h3>⭐ قيم المتبرع</h3><p id="rateText"></p><select id="rateVal"><option value="5">⭐⭐⭐⭐⭐ - ممتاز</option><option value="4">⭐⭐⭐⭐ - كويس</option><option value="1">⭐ - مش أمين</option></select><button class="green" style="width:100%" onclick="submitRate()">ابعت التقييم</button></div></div>
-<div id="chatModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('chatModal')">X</button><h3>💬 شات</h3><div id="chat" style="background:#f8f8f8;padding:10px;border-radius:10px;max-height:150px;overflow:auto"></div><input id="chatMsg" placeholder="اكتب رسالتك..."><button class="green" onclick="sendChat();playSend()">ابعت</button></div></div>
+</div>
+<div id="addModal" class="modal">
+<div class="card">
+<h3 style="margin:0">أضف دواء جديد</h3>
+<p style="color:#666">املى البيانات دي، وهيظهر لكل الناس</p>
+<input id="name" placeholder="اسم الدواء *">
+<input id="phone" placeholder="رقم الواتساب * مثال: 01000000000">
+<label>المحافظة</label>
+<select id="gov">
+<option>القاهرة</option>
+<option>الجيزة</option>
+<option>القليوبية</option>
+<option>الإسكندرية</option>
+<option>البحيرة</option>
+<option>مطروح</option>
+<option>بورسعيد</option>
+<option>الإسماعيلية</option>
+<option>السويس</option>
+<option>الفيوم</option>
+<option>بني سويف</option>
+<option>المنيا</option>
+<option>أسيوط</option>
+<option>سوهاج</option>
+<option>قنا</option>
+<option>الأقصر</option>
+<option>أسوان</option>
+<option>البحر الأحمر</option>
+<option>الدقهلية</option>
+<option>دمياط</option>
+<option>الشرقية</option>
+<option>الغربية</option>
+<option>المنوفية</option>
+<option>كفر الشيخ</option>
+<option>الوادي الجديد</option>
+<option>شمال سيناء</option>
+<option>جنوب سيناء</option>
+</select>
+<label>النوع</label>
+<select id="type">
+<option>متاح</option>
+<option>مطلوب</option>
+</select>
+<textarea id="notes" placeholder="ملاحظات - الجرعة / الكمية / المنطقة"></textarea>
+<div class="row">
+<button onclick="saveMed()" class="green">حفظ الدواء ✅</button>
+<button onclick="closeModal()" class="gray">إلغاء</button>
+</div>
+</div>
+</div>
 <script>
-let soundEnabled=true, volume=0.8;
-function getCtx(){return new (window.AudioContext||window.webkitAudioContext)();}
-function tone(f,d,delay=0,type='sine'){if(!soundEnabled) return;try{let ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.value=volume;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+d);}catch(e){}}
-function playClick(){tone(800,0.08);}
-function playLike(){tone(900,0.1);tone(1200,0.15,0.08);}
-function playSuccess(){tone(523,0.15);tone(659,0.15,0.12);tone(784,0.25,0.24);}
-function playSend(){tone(1000,0.08);tone(1300,0.1,0.08);}
-function playBeep(){tone(1200,0.2,0,'square');}
-function playEmergency(){for(let i=0;i<3;i++){tone(700,0.2,i*0.4,'sawtooth');tone(1000,0.2,i*0.4+0.2,'sawtooth');}}
-function speakText(t){if(!soundEnabled) return;try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.speak(u);}catch(e){}}
-let saved=JSON.parse(localStorage.getItem('dwaya_real')||'{}');
-let myName=saved.myName||"", myPoints=saved.myPoints||0, isDark=saved.dark||false;
-let meds=saved.meds||[];
-let leaders=saved.leaders||[];
-let feedItems=saved.feed||[];
-let donateTotal=saved.donateTotal||0, volCount=saved.volCount||0, views=(saved.views||0)+1;
-let tempImg="", currentRateIdx=0;
-if(isDark) document.body.classList.add('dark');
-function save(){localStorage.setItem('dwaya_real',JSON.stringify({myName,myPoints,meds,leaders,feed:feedItems,donateTotal,volCount,views,dark:isDark}));}
-function saveName(){myName=document.getElementById("myName").value;save();renderLeaders();}
-document.getElementById("myName").value=myName;
-function toggleDark(){isDark=!isDark;document.body.classList.toggle('dark');save();}
-function toggleLang(){alert("ENG_MODY - عربي / English");}
-function needWithSound(){playSuccess();speakText("تمام هنبعتلك أول ما الدوا يتوفر");addFeed('طلب دوا حقيقي');alert("تمام! سجلنا طلبك");}
-let map=L.map('map').setView([30.35,31.20],9);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-function drawPins(){meds.forEach(m=>{L.marker([30.35+Math.random()*0.1,31.20+Math.random()*0.1]).addTo(map).bindPopup(`💊 ${m.name}`);});}
-function openModal(id){document.getElementById(id).classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-function makeQR(m){return `https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=${encodeURIComponent(`ENG_MODY - دوايا | ${m.name} | انتاج ${m.prod} | انتهاء ${m.expiry} | ${m.area}`)}`}
-function previewImg(e){let r=new FileReader();r.onload=function(){tempImg=r.result;document.getElementById("preview").src=tempImg;document.getElementById("preview").style.display="block";playSuccess();};r.readAsDataURL(e.target.files[0]);}
-async function aiRead(){document.getElementById("aiResult").innerText="🤖 بيقرا صورتك...";try{let res=await Tesseract.recognize(tempImg||"", 'eng+ara');document.getElementById("aiResult").innerText="🤖 قرأت: "+res.data.text.slice(0,80);}catch(e){document.getElementById("aiResult").innerText="🤖 صور العلبة بوضوح أكتر";}}
-function doSearch(){
-  let q=document.getElementById("search").value.trim().toLowerCase();
-  let g=document.getElementById("govFilter").value;
-  let sort=document.getElementById("sortFilter").value;
-  let filtered=meds.filter(m=>{
-    let txt=(m.name+" "+m.area+" "+m.gov).toLowerCase();
-    if(q && !txt.includes(q)) return false;
-    if(g && m.gov!==g) return false;
-    return true;
-  });
-  if(sort==="likes") filtered.sort((a,b)=>b.likes-a.likes);
-  document.getElementById("searchResult").innerHTML = meds.length===0 ? `📦 لسه مفيش أدوية اتضافت هنا بجد. كن أول واحد يضيف - ENG_MODY` : q ? `🔍 لقينا <b>${filtered.length}</b> نتيجة حقيقية لـ "<b>${q}</b>"` : `📦 أدوية حقيقية اتضافت: ${filtered.length}`;
-  render(filtered, q); showSuggest();
+let meds = JSON.parse(localStorage.getItem('dwaya') || '[]');
+if (meds.length === 0) {
+meds = [
+{
+name: 'بنادول',
+gov: 'القاهرة',
+type: 'متاح',
+phone: '01000000000',
+notes: 'القاهرة - مدينة نصر'
+},
+{
+name: 'أوجمنتين',
+gov: 'الجيزة',
+type: 'مطلوب',
+phone: '01000000000',
+notes: 'الجيزة - فيصل'
+},
+{
+name: 'كونكور',
+gov: 'الإسكندرية',
+type: 'متاح',
+phone: '01000000000',
+notes: 'الإسكندرية - سيدي بشر'
 }
-function showSuggest(){
-  let q=document.getElementById("search").value.trim();
-  if(!q){document.getElementById("suggest").innerHTML="";return;}
-  let sug=meds.filter(m=>m.name.includes(q)).slice(0,3);
-  document.getElementById("suggest").innerHTML=sug.map(m=>`<div class="suggest" onclick="document.getElementById('search').value='${m.name}';doSearch();playClick()">💊 ${m.name} - ${m.area}</div>`).join("");
+];
 }
-function voiceSearch(){
-  let btn=document.getElementById("voiceBtn");
-  btn.classList.add("listening");
-  document.getElementById("voiceStatus").innerText="🎤 بتكلم... قول اسم الدوا...";
-  playBeep();
-  try{
-    let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!Rec){alert("موبايلك مش بيدعم البحث بالصوت");btn.classList.remove("listening");return;}
-    let rec=new Rec(); rec.lang='ar-EG'; rec.start();
-    rec.onresult=function(e){
-      let txt=e.results[0][0].transcript;
-      document.getElementById("search").value=txt;
-      document.getElementById("voiceStatus").innerText="🎤 سمعت: "+txt;
-      speakText("بدور على "+txt);
-      btn.classList.remove("listening");
-      doSearch();
-    };
-    rec.onerror=function(){btn.classList.remove("listening");}
-    rec.onend=function(){btn.classList.remove("listening");}
-  }catch(e){btn.classList.remove("listening");}
+function render(arr) {
+let el = document.getElementById('list');
+if (arr.length === 0) {
+el.innerHTML = '<div class="card" style="text-align:center">مفيش أدوية لسه في المحافظة دي، كن أول واحد يضيف 💊</div>';
+return;
 }
-function renderLeaders(){
-  if(leaders.length===0 && myPoints===0){
-    document.getElementById("leaderboard").innerHTML=`<div style="background:#fff;padding:12px;border-radius:12px">لسه مفيش أبطال. كن أول واحد يتفاعل بجد، واسمك هيظهر هنا. مفيش أسماء وهمية.</div>`;
-  } else {
-    let all=[...leaders];
-    if(myPoints>0) all.push({name:myName||"انت",area:"انت",points:myPoints,avatar:"https://i.pravatar.cc/100?img=8",action:"تفاعلات حقيقية"});
-    all.sort((a,b)=>b.points-a.points);
-    let medals=["🥇","🥈","🥉","4.","5."];
-    document.getElementById("leaderboard").innerHTML=all.slice(0,5).map((l,i)=>`<div class="leader-row"><span>${medals[i]||""}</span><img class="avatar" src="${l.avatar}"><div><b>${l.name}</b> - ${l.area}<br><small>${l.action} - ${l.points} نقطة حقيقية</small></div></div>`).join("");
-  }
-  document.getElementById("myPoints").innerText=myPoints;
-  document.getElementById("myRank").innerText=myPoints>=100?"بطل الخير 🥇":myPoints>0?"بدأت تساعد بجد ❤️":"لسه مبدأتش";
+el.innerHTML = arr.map(function(m) {
+return '<div class="card"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:32px">💊</div><div style="flex:1"><b>' + m.name + '</b><div><span class="tag">📍 ' + m.gov + '</span> <span class="tag">' + m.type + '</span></div><div style="color:#666;font-size:14px">' + (m.notes || '') + '</div></div><a href="https://wa.me/2' + m.phone + '" target="_blank"><button class="green">واتساب</button></a></div></div>';
+}).join('');
 }
-function renderFeed(){
-  if(feedItems.length===0){
-    document.getElementById("feed").innerHTML=`<div style="background:#fff;padding:10px;border-radius:10px">لسه مفيش تفاعلات. أول تفاعل حقيقي منك هيظهر هنا.</div>`;
-  } else {
-    document.getElementById("feed").innerHTML=feedItems.slice(0,5).map(f=>`<div class="feed-item"><img class="avatar" src="${f.avatar}"><div><b>${f.user}</b><br>${f.text}<br><small>${f.time}</small></div></div>`).join("");
-  }
-  document.getElementById("count").innerText=meds.length;
-  document.getElementById("donateTotal").innerText=donateTotal;
-  document.getElementById("views").innerText=views;
+function doSearch() {
+let q = document.getElementById('searchInput').value.trim();
+let g = document.getElementById('govFilter').value;
+let t = document.getElementById('typeFilter').value;
+let f = meds.filter(function(m) {
+return (!q || m.name.includes(q)) && (!g || m.gov === g) && (!t || m.type === t);
+});
+render(f);
 }
-function addFeed(type){feedItems.unshift({user:myName||"زائر حقيقي",avatar:"https://i.pravatar.cc/100?img=8",text:type,time:"دلوقتي - حقيقي"});save();renderFeed();renderLeaders();}
-function render(list,q=""){
-  if(meds.length===0){
-    document.getElementById("list").innerHTML=`<div class="card" style="text-align:center"><h3>لسه مفيش دوا اتضاف هنا</h3><p>كن أول واحد يضيف دوا حقيقي بصورة حقيقية.</p><button class="green" onclick="openModal('addModal')">➕ أضيف أول دوا حقيقي</button></div>`;
-    return;
-  }
-  document.getElementById("list").innerHTML=list.map((m)=>{
-    let idx=meds.indexOf(m);
-    if(m.reports>=3) return `<div class="card">⛔ اتخفى بعد 3 بلاغات حقيقية</div>`;
-    let name=m.name;
-    if(q) name=name.replace(new RegExp(q,'gi'),`<span class="highlight">${q}</span>`);
-    return `<div class="card"><img class="main" src="${m.img}">
-    <div><img class="avatar" src="${m.avatar}"> <b>${m.user}</b> <span class="stars">⭐ ${m.rating.toFixed(1)} (${m.ratingCount})</span> | 👁️ ${m.views}</div>
-    <b style="font-size:18px">💊 ${name}</b><br>📍 ${m.area} - ${m.gov}<br>📝 ${m.note}<br>🏭 ${m.prod} | 📅 ${m.expiry}<br>
-    <button class="gray" onclick="speakText('${m.name}')">🗣️ اسمع اسم الدوا</button><br>
-    <div style="display:flex;gap:10px;align-items:center"><img class="qr" src="${makeQR(m)}"><small>ENG_MODY<br>امسح في الصيدلية</small></div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
-    <button class="gray" onclick="like(${idx})">❤️ ${m.likes}</button>
-    <button class="gray" onclick="openRate(${idx})">⭐ قيم</button>
-    <button class="gray" onclick="report(${idx})">🚩 بلاغ (${m.reports||0})</button>
-    <button class="gray" onclick="shareMed(${idx})">📤 شير</button>
-    <button class="green" onclick="requestMed(${idx})">🙏 اطلب</button>
-    <button class="blue" onclick="openModal('chatModal')">💬 شات</button>
-    </div>
-    <div>${(m.comments||[]).map(c=>`<div style="background:#f8f8f8;padding:8px;border-radius:10px;margin:5px 0;text-align:right;font-size:13px"><b>${c.u}:</b> ${c.t}</div>`).join("")}</div>
-    <input id="comment-${idx}" placeholder="اكتب تعليق حقيقي..."><button class="gray" onclick="addComment(${idx})">ابعت التعليق</button>
-    </div>`;
-  }).join("") || `<p>مفيش نتيجة حقيقية</p>`;
+function openModal() {
+document.getElementById('addModal').style.display = 'block';
 }
-function like(idx){meds[idx].likes++;myPoints+=1;playLike();save();doSearch();renderLeaders();}
-function addComment(idx){let inp=document.getElementById("comment-"+idx);if(!inp.value) return;meds[idx].comments.push({u:myName||"زائر حقيقي",t:inp.value});myPoints+=2;playSend();save();doSearch();renderLeaders();}
-function shareMed(idx){alert("تم نسخ لينك "+meds[idx].name);myPoints+=1;save();renderLeaders();}
-function requestMed(idx){feedItems.unshift({user:myName||"زائر حقيقي",avatar:"https://i.pravatar.cc/100?img=8",text:`طلب دوا ${meds[idx].name} بجد`,time:"دلوقتي - حقيقي"});myPoints+=3;playSuccess();save();doSearch();renderFeed();renderLeaders();}
-function openRate(idx){currentRateIdx=idx;document.getElementById("rateText").innerText="بتقيم "+meds[idx].user;openModal('rateModal');}
-function submitRate(){let v=parseInt(document.getElementById("rateVal").value);let m=meds[currentRateIdx];m.ratingCount++;m.rating=((m.rating*(m.rat
+function closeModal() {
+document.getElementById('addModal').style.display = 'none';
+}
+function saveMed() {
+let name = document.getElementById('name').value.trim();
+let phone = document.getElementById('phone').value.trim();
+if (!name || !phone) {
+alert('اكتب اسم الدواء ورقم الواتساب');
+return;
+}
+let m = {
+name: name,
+phone: phone,
+gov: document.getElementById('gov').value,
+type: document.getElementById('type').value,
+notes: document.getElementById('notes').value
+};
+meds.unshift(m);
+localStorage.setItem('dwaya', JSON.stringify(meds));
+closeModal();
+document.getElementById('name').value = '';
+document.getElementById('phone').value = '';
+document.getElementById('notes').value = '';
+doSearch();
+alert('تم إضافة الدواء بنجاح ✅');
+}
+render(meds);
+</script>
+</body>
+  </html>
